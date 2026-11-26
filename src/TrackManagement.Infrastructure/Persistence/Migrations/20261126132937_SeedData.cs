@@ -18,9 +18,10 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                 columns: new[] { "Id", "Country", "Email", "Name" },
                 values: new object[,]
                 {
-                    { 1, "EG", "nour.elsayed@example.com", "Nour El Sayed" },
-                    { 2, "SA", "faisal.alharbi@example.com", "Faisal Al-Harbi" },
-                    { 3, "LB", "layla.haddad@example.com", "Layla Haddad" }
+                    { 1, "EG", "tul8te@example.com", "TUL8TE" },
+                    { 2, "EG", "lege-cy@example.com", "Lege-Cy" },
+                    { 3, "PS", "saint.levant@example.com", "Saint Levant" },
+                    { 4, "EG", "marwan.pablo@example.com", "Marwan Pablo" }
                 });
 
             migrationBuilder.InsertData(
@@ -38,14 +39,15 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                 columns: new[] { "Id", "ArtistId", "Genre", "Isrc", "ReleaseDate", "Status", "Title" },
                 values: new object[,]
                 {
-                    { 1, 1, "Arabic Pop", "EGA0A2400001", new DateOnly(2024, 3, 15), "Distributed", "Cairo Nights" },
-                    { 2, 1, "Mahraganat", "EGA0A2400002", new DateOnly(2024, 9, 1), "Distributed", "Wust El Balad" },
-                    { 3, 1, "Arabic Pop", "EGA0A2500003", new DateOnly(2025, 6, 20), "Submitted", "Sahra" },
-                    { 4, 2, "Khaleeji", "SAB1C2400001", new DateOnly(2024, 11, 10), "Distributed", "Desert Wind" },
-                    { 5, 2, "Khaleeji", "SAB1C2500002", new DateOnly(2025, 8, 5), "Submitted", "Ya Hala" },
-                    { 6, 3, "Indie", "LBD2E2500001", new DateOnly(2025, 2, 14), "Distributed", "Beirut Rain" },
-                    { 7, 3, "Hip-Hop", "LBD2E2600002", new DateOnly(2026, 12, 12), "Draft", "Hamra Street" },
-                    { 8, 3, "Tarab", "LBD2E2600003", new DateOnly(2026, 5, 1), "Draft", "Oud Sessions" }
+                    { 1, 1, "Arabic Pop", "EGDEM2500001", new DateOnly(2025, 9, 12), "Distributed", "Heseeny" },
+                    { 2, 1, "Arabic Pop", "EGDEM2500002", new DateOnly(2025, 11, 7), "Distributed", "El Hob Gany" },
+                    { 3, 1, "Arabic Pop", "EGDEM2600003", new DateOnly(2026, 7, 3), "Submitted", "Garee2a Awy" },
+                    { 4, 1, "Arabic Pop", "EGDEM2600004", new DateOnly(2026, 12, 18), "Draft", "Men Gheir Kalam" },
+                    { 5, 2, "Hip-Hop", "EGDEM2500005", new DateOnly(2025, 3, 14), "Distributed", "3alam Kadaba" },
+                    { 6, 2, "Hip-Hop", "EGDEM2500006", new DateOnly(2025, 10, 24), "Submitted", "Wala Meen" },
+                    { 7, 2, "Hip-Hop", "EGDEM2600007", new DateOnly(2026, 12, 5), "Draft", "AMARA" },
+                    { 8, 3, "Alternative", "PSDEM2600001", new DateOnly(2026, 5, 22), "Distributed", "Nano" },
+                    { 9, 4, "Trap", "EGDEM2600009", new DateOnly(2026, 2, 13), "Distributed", "BARBARY" }
                 });
 
             migrationBuilder.InsertData(
@@ -53,19 +55,22 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                 columns: new[] { "Id", "DspId", "Status", "SubmittedAt", "TrackId" },
                 values: new object[,]
                 {
-                    { 1, 1, "Live", new DateTimeOffset(new DateTime(2024, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 1 },
-                    { 2, 2, "Live", new DateTimeOffset(new DateTime(2024, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 1 },
-                    { 3, 3, "Live", new DateTimeOffset(new DateTime(2024, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 1 },
-                    { 4, 1, "Live", new DateTimeOffset(new DateTime(2024, 8, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 2 },
-                    { 5, 2, "Rejected", new DateTimeOffset(new DateTime(2024, 8, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 2 },
-                    { 6, 1, "Pending", new DateTimeOffset(new DateTime(2025, 6, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 3 },
-                    { 7, 2, "Pending", new DateTimeOffset(new DateTime(2025, 6, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 3 },
-                    { 8, 1, "Live", new DateTimeOffset(new DateTime(2024, 10, 25, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 4 },
-                    { 9, 3, "Pending", new DateTimeOffset(new DateTime(2024, 10, 25, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 4 },
-                    { 10, 1, "Rejected", new DateTimeOffset(new DateTime(2025, 7, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 5 },
-                    { 11, 3, "Pending", new DateTimeOffset(new DateTime(2025, 7, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 5 },
-                    { 12, 1, "Live", new DateTimeOffset(new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 6 },
-                    { 13, 2, "Live", new DateTimeOffset(new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 6 }
+                    { 1, 1, "Live", new DateTimeOffset(new DateTime(2025, 9, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 1 },
+                    { 2, 2, "Live", new DateTimeOffset(new DateTime(2025, 9, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 1 },
+                    { 3, 3, "Live", new DateTimeOffset(new DateTime(2025, 9, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 1 },
+                    { 4, 1, "Live", new DateTimeOffset(new DateTime(2025, 10, 27, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 2 },
+                    { 5, 3, "Live", new DateTimeOffset(new DateTime(2025, 10, 27, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 2 },
+                    { 6, 1, "Pending", new DateTimeOffset(new DateTime(2026, 6, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 3 },
+                    { 7, 2, "Pending", new DateTimeOffset(new DateTime(2026, 6, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 3 },
+                    { 8, 1, "Live", new DateTimeOffset(new DateTime(2025, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 5 },
+                    { 9, 2, "Rejected", new DateTimeOffset(new DateTime(2025, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 5 },
+                    { 10, 3, "Live", new DateTimeOffset(new DateTime(2025, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 5 },
+                    { 11, 1, "Pending", new DateTimeOffset(new DateTime(2025, 10, 10, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 6 },
+                    { 12, 3, "Rejected", new DateTimeOffset(new DateTime(2025, 10, 10, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 6 },
+                    { 13, 1, "Live", new DateTimeOffset(new DateTime(2026, 5, 8, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 8 },
+                    { 14, 2, "Live", new DateTimeOffset(new DateTime(2026, 5, 8, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 8 },
+                    { 15, 1, "Live", new DateTimeOffset(new DateTime(2026, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 9 },
+                    { 16, 3, "Pending", new DateTimeOffset(new DateTime(2026, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)), 9 }
                 });
         }
 
@@ -138,49 +143,59 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                 keyValue: 13);
 
             migrationBuilder.DeleteData(
-                table: "Tracks",
+                table: "TrackDistributions",
                 keyColumn: "Id",
-                keyValue: 7);
+                keyValue: 14);
 
             migrationBuilder.DeleteData(
-                table: "Tracks",
+                table: "TrackDistributions",
                 keyColumn: "Id",
-                keyValue: 8);
+                keyValue: 15);
 
             migrationBuilder.DeleteData(
-                table: "Dsps",
+                table: "TrackDistributions",
                 keyColumn: "Id",
-                keyValue: 1);
-
-            migrationBuilder.DeleteData(
-                table: "Dsps",
-                keyColumn: "Id",
-                keyValue: 2);
-
-            migrationBuilder.DeleteData(
-                table: "Dsps",
-                keyColumn: "Id",
-                keyValue: 3);
-
-            migrationBuilder.DeleteData(
-                table: "Tracks",
-                keyColumn: "Id",
-                keyValue: 1);
-
-            migrationBuilder.DeleteData(
-                table: "Tracks",
-                keyColumn: "Id",
-                keyValue: 2);
-
-            migrationBuilder.DeleteData(
-                table: "Tracks",
-                keyColumn: "Id",
-                keyValue: 3);
+                keyValue: 16);
 
             migrationBuilder.DeleteData(
                 table: "Tracks",
                 keyColumn: "Id",
                 keyValue: 4);
+
+            migrationBuilder.DeleteData(
+                table: "Tracks",
+                keyColumn: "Id",
+                keyValue: 7);
+
+            migrationBuilder.DeleteData(
+                table: "Dsps",
+                keyColumn: "Id",
+                keyValue: 1);
+
+            migrationBuilder.DeleteData(
+                table: "Dsps",
+                keyColumn: "Id",
+                keyValue: 2);
+
+            migrationBuilder.DeleteData(
+                table: "Dsps",
+                keyColumn: "Id",
+                keyValue: 3);
+
+            migrationBuilder.DeleteData(
+                table: "Tracks",
+                keyColumn: "Id",
+                keyValue: 1);
+
+            migrationBuilder.DeleteData(
+                table: "Tracks",
+                keyColumn: "Id",
+                keyValue: 2);
+
+            migrationBuilder.DeleteData(
+                table: "Tracks",
+                keyColumn: "Id",
+                keyValue: 3);
 
             migrationBuilder.DeleteData(
                 table: "Tracks",
@@ -193,6 +208,16 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                 keyValue: 6);
 
             migrationBuilder.DeleteData(
+                table: "Tracks",
+                keyColumn: "Id",
+                keyValue: 8);
+
+            migrationBuilder.DeleteData(
+                table: "Tracks",
+                keyColumn: "Id",
+                keyValue: 9);
+
+            migrationBuilder.DeleteData(
                 table: "Artists",
                 keyColumn: "Id",
                 keyValue: 1);
@@ -206,6 +231,11 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                 table: "Artists",
                 keyColumn: "Id",
                 keyValue: 3);
+
+            migrationBuilder.DeleteData(
+                table: "Artists",
+                keyColumn: "Id",
+                keyValue: 4);
         }
     }
 }

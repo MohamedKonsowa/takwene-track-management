@@ -50,22 +50,29 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                         {
                             Id = 1,
                             Country = "EG",
-                            Email = "nour.elsayed@example.com",
-                            Name = "Nour El Sayed"
+                            Email = "tul8te@example.com",
+                            Name = "TUL8TE"
                         },
                         new
                         {
                             Id = 2,
-                            Country = "SA",
-                            Email = "faisal.alharbi@example.com",
-                            Name = "Faisal Al-Harbi"
+                            Country = "EG",
+                            Email = "lege-cy@example.com",
+                            Name = "Lege-Cy"
                         },
                         new
                         {
                             Id = 3,
-                            Country = "LB",
-                            Email = "layla.haddad@example.com",
-                            Name = "Layla Haddad"
+                            Country = "PS",
+                            Email = "saint.levant@example.com",
+                            Name = "Saint Levant"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Country = "EG",
+                            Email = "marwan.pablo@example.com",
+                            Name = "Marwan Pablo"
                         });
                 });
 
@@ -152,80 +159,90 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                             Id = 1,
                             ArtistId = 1,
                             Genre = "Arabic Pop",
-                            Isrc = "EGA0A2400001",
-                            ReleaseDate = new DateOnly(2024, 3, 15),
+                            Isrc = "EGDEM2500001",
+                            ReleaseDate = new DateOnly(2025, 9, 12),
                             Status = "Distributed",
-                            Title = "Cairo Nights"
+                            Title = "Heseeny"
                         },
                         new
                         {
                             Id = 2,
                             ArtistId = 1,
-                            Genre = "Mahraganat",
-                            Isrc = "EGA0A2400002",
-                            ReleaseDate = new DateOnly(2024, 9, 1),
+                            Genre = "Arabic Pop",
+                            Isrc = "EGDEM2500002",
+                            ReleaseDate = new DateOnly(2025, 11, 7),
                             Status = "Distributed",
-                            Title = "Wust El Balad"
+                            Title = "El Hob Gany"
                         },
                         new
                         {
                             Id = 3,
                             ArtistId = 1,
                             Genre = "Arabic Pop",
-                            Isrc = "EGA0A2500003",
-                            ReleaseDate = new DateOnly(2025, 6, 20),
+                            Isrc = "EGDEM2600003",
+                            ReleaseDate = new DateOnly(2026, 7, 3),
                             Status = "Submitted",
-                            Title = "Sahra"
+                            Title = "Garee2a Awy"
                         },
                         new
                         {
                             Id = 4,
-                            ArtistId = 2,
-                            Genre = "Khaleeji",
-                            Isrc = "SAB1C2400001",
-                            ReleaseDate = new DateOnly(2024, 11, 10),
-                            Status = "Distributed",
-                            Title = "Desert Wind"
+                            ArtistId = 1,
+                            Genre = "Arabic Pop",
+                            Isrc = "EGDEM2600004",
+                            ReleaseDate = new DateOnly(2026, 12, 18),
+                            Status = "Draft",
+                            Title = "Men Gheir Kalam"
                         },
                         new
                         {
                             Id = 5,
                             ArtistId = 2,
-                            Genre = "Khaleeji",
-                            Isrc = "SAB1C2500002",
-                            ReleaseDate = new DateOnly(2025, 8, 5),
-                            Status = "Submitted",
-                            Title = "Ya Hala"
+                            Genre = "Hip-Hop",
+                            Isrc = "EGDEM2500005",
+                            ReleaseDate = new DateOnly(2025, 3, 14),
+                            Status = "Distributed",
+                            Title = "3alam Kadaba"
                         },
                         new
                         {
                             Id = 6,
-                            ArtistId = 3,
-                            Genre = "Indie",
-                            Isrc = "LBD2E2500001",
-                            ReleaseDate = new DateOnly(2025, 2, 14),
-                            Status = "Distributed",
-                            Title = "Beirut Rain"
+                            ArtistId = 2,
+                            Genre = "Hip-Hop",
+                            Isrc = "EGDEM2500006",
+                            ReleaseDate = new DateOnly(2025, 10, 24),
+                            Status = "Submitted",
+                            Title = "Wala Meen"
                         },
                         new
                         {
                             Id = 7,
-                            ArtistId = 3,
+                            ArtistId = 2,
                             Genre = "Hip-Hop",
-                            Isrc = "LBD2E2600002",
-                            ReleaseDate = new DateOnly(2026, 12, 12),
+                            Isrc = "EGDEM2600007",
+                            ReleaseDate = new DateOnly(2026, 12, 5),
                             Status = "Draft",
-                            Title = "Hamra Street"
+                            Title = "AMARA"
                         },
                         new
                         {
                             Id = 8,
                             ArtistId = 3,
-                            Genre = "Tarab",
-                            Isrc = "LBD2E2600003",
-                            ReleaseDate = new DateOnly(2026, 5, 1),
-                            Status = "Draft",
-                            Title = "Oud Sessions"
+                            Genre = "Alternative",
+                            Isrc = "PSDEM2600001",
+                            ReleaseDate = new DateOnly(2026, 5, 22),
+                            Status = "Distributed",
+                            Title = "Nano"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ArtistId = 4,
+                            Genre = "Trap",
+                            Isrc = "EGDEM2600009",
+                            ReleaseDate = new DateOnly(2026, 2, 13),
+                            Status = "Distributed",
+                            Title = "BARBARY"
                         });
                 });
 
@@ -264,7 +281,7 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                             Id = 1,
                             DspId = 1,
                             Status = "Live",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 9, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             TrackId = 1
                         },
                         new
@@ -272,7 +289,7 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                             Id = 2,
                             DspId = 2,
                             Status = "Live",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 9, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             TrackId = 1
                         },
                         new
@@ -280,7 +297,7 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                             Id = 3,
                             DspId = 3,
                             Status = "Live",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 9, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             TrackId = 1
                         },
                         new
@@ -288,15 +305,15 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                             Id = 4,
                             DspId = 1,
                             Status = "Live",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 8, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 10, 27, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             TrackId = 2
                         },
                         new
                         {
                             Id = 5,
-                            DspId = 2,
-                            Status = "Rejected",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 8, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DspId = 3,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 10, 27, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             TrackId = 2
                         },
                         new
@@ -304,7 +321,7 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                             Id = 6,
                             DspId = 1,
                             Status = "Pending",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 6, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            SubmittedAt = new DateTimeOffset(new DateTime(2026, 6, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             TrackId = 3
                         },
                         new
@@ -312,7 +329,7 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                             Id = 7,
                             DspId = 2,
                             Status = "Pending",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 6, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            SubmittedAt = new DateTimeOffset(new DateTime(2026, 6, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             TrackId = 3
                         },
                         new
@@ -320,48 +337,72 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                             Id = 8,
                             DspId = 1,
                             Status = "Live",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 10, 25, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            TrackId = 4
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 5
                         },
                         new
                         {
                             Id = 9,
-                            DspId = 3,
-                            Status = "Pending",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 10, 25, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            TrackId = 4
+                            DspId = 2,
+                            Status = "Rejected",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 5
                         },
                         new
                         {
                             Id = 10,
-                            DspId = 1,
-                            Status = "Rejected",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 7, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DspId = 3,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             TrackId = 5
                         },
                         new
                         {
                             Id = 11,
-                            DspId = 3,
+                            DspId = 1,
                             Status = "Pending",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 7, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            TrackId = 5
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 10, 10, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 6
                         },
                         new
                         {
                             Id = 12,
-                            DspId = 1,
-                            Status = "Live",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            DspId = 3,
+                            Status = "Rejected",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 10, 10, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
                             TrackId = 6
                         },
                         new
                         {
                             Id = 13,
+                            DspId = 1,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2026, 5, 8, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 8
+                        },
+                        new
+                        {
+                            Id = 14,
                             DspId = 2,
                             Status = "Live",
-                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                            TrackId = 6
+                            SubmittedAt = new DateTimeOffset(new DateTime(2026, 5, 8, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 8
+                        },
+                        new
+                        {
+                            Id = 15,
+                            DspId = 1,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2026, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 9
+                        },
+                        new
+                        {
+                            Id = 16,
+                            DspId = 3,
+                            Status = "Pending",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2026, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 9
                         });
                 });
 
