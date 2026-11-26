@@ -28,6 +28,11 @@ public class ExceptionMiddleware(RequestDelegate next, ILogger<ExceptionMiddlewa
             await Results.Problem(ex.Message, statusCode: StatusCodes.Status400BadRequest, title: "Business rule violation")
                 .ExecuteAsync(context);
         }
+        catch (UnauthorizedException ex)
+        {
+            await Results.Problem(ex.Message, statusCode: StatusCodes.Status401Unauthorized, title: "Unauthorized")
+                .ExecuteAsync(context);
+        }
         catch (NotFoundException ex)
         {
             await Results.Problem(ex.Message, statusCode: StatusCodes.Status404NotFound, title: "Not found")

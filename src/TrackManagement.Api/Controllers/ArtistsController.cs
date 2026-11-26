@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrackManagement.Application.DTOs;
 using TrackManagement.Application.Interfaces;
@@ -15,6 +16,7 @@ public class ArtistsController(IArtistService artistService) : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     public async Task<ActionResult<ArtistResponse>> Create(CreateArtistRequest request, CancellationToken ct)
     {
         var artist = await artistService.CreateAsync(request, ct);

@@ -8,3 +8,6 @@ public class ConflictException(string message) : Exception(message);
 
 /// <summary>A business rule was broken, e.g. an invalid status change. → 400</summary>
 public class BusinessRuleException(string message) : Exception(message);
+
+/// <summary>Wrong login credentials. → 401</summary>
+public class UnauthorizedException(string message) : Exception(message);

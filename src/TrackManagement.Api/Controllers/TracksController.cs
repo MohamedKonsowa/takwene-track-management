@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TrackManagement.Application.DTOs;
 using TrackManagement.Application.Interfaces;
@@ -21,6 +22,7 @@ public class TracksController(ITrackService trackService) : ControllerBase
     }
 
     [HttpPost]
+    [Authorize]
     public async Task<ActionResult<TrackDetailsResponse>> Create(CreateTrackRequest request, CancellationToken ct)
     {
         var track = await trackService.CreateAsync(request, ct);
@@ -28,12 +30,14 @@ public class TracksController(ITrackService trackService) : ControllerBase
     }
 
     [HttpPost("{id:int}/distribute")]
+    [Authorize]
     public async Task<ActionResult<TrackDetailsResponse>> Distribute(int id, DistributeTrackRequest request, CancellationToken ct)
     {
         return Ok(await trackService.DistributeAsync(id, request, ct));
     }
 
     [HttpPatch("{id:int}/status")]
+    [Authorize]
     public async Task<ActionResult<TrackDetailsResponse>> UpdateStatus(int id, UpdateTrackStatusRequest request, CancellationToken ct)
     {
         return Ok(await trackService.UpdateStatusAsync(id, request, ct));
