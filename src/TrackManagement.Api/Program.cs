@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using TrackManagement.Api.Middleware;
+using TrackManagement.Api.Swagger;
 using TrackManagement.Application;
 using TrackManagement.Infrastructure;
 using TrackManagement.Infrastructure.Auth;
@@ -71,10 +72,7 @@ builder.Services.AddSwaggerGen(options =>
         BearerFormat = "JWT",
         Description = "Paste the accessToken from POST /api/auth/login"
     });
-    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
-    {
-        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
-    });
+    options.OperationFilter<AuthorizeOperationFilter>();
 });
 
 // ---------- Pipeline ----------
