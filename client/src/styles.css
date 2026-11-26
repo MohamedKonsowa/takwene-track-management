@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #f7f7f8;
+}
+
+header {
+  padding: 14px 24px;
+  background: #111;
+}
+
+header a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+a {
+  color: #2457c5;
+}
+
+.filter select {
+  margin-left: 8px;
+  padding: 4px 8px;
+}
+
+table {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3e3e6;
+  text-align: left;
+}
+
+th {
+  background: #efeff2;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+}
+
+.error {
+  color: #b42318;
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: #e4e4e7;
+}
+
+.badge.submitted,
+.badge.pending {
+  background: #fff1c2;
+}
+
+.badge.distributed,
+.badge.live {
+  background: #ccf2d8;
+}
+
+.badge.rejected {
+  background: #fcd4d0;
+}
