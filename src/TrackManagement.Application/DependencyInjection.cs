@@ -13,6 +13,7 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
 
         services.AddScoped<IArtistService, ArtistService>();
+        services.AddScoped<ITrackService, TrackService>();
 
         return services;
     }
