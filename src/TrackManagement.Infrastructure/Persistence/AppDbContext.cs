@@ -58,5 +58,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(d => d.DspId)
                 .OnDelete(DeleteBehavior.Restrict);
         });
+
+        SeedData.Seed(modelBuilder);
     }
 }

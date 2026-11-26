@@ -43,7 +43,30 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Artists");
+                    b.ToTable("Artists", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Country = "EG",
+                            Email = "nour.elsayed@example.com",
+                            Name = "Nour El Sayed"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Country = "SA",
+                            Email = "faisal.alharbi@example.com",
+                            Name = "Faisal Al-Harbi"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Country = "LB",
+                            Email = "layla.haddad@example.com",
+                            Name = "Layla Haddad"
+                        });
                 });
 
             modelBuilder.Entity("TrackManagement.Domain.Entities.Dsp", b =>
@@ -62,7 +85,24 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                     b.HasIndex("Name")
                         .IsUnique();
 
-                    b.ToTable("Dsps");
+                    b.ToTable("Dsps", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Spotify"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Apple Music"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "YouTube"
+                        });
                 });
 
             modelBuilder.Entity("TrackManagement.Domain.Entities.Track", b =>
@@ -104,7 +144,89 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                     b.HasIndex("Isrc")
                         .IsUnique();
 
-                    b.ToTable("Tracks");
+                    b.ToTable("Tracks", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            ArtistId = 1,
+                            Genre = "Arabic Pop",
+                            Isrc = "EGA0A2400001",
+                            ReleaseDate = new DateOnly(2024, 3, 15),
+                            Status = "Distributed",
+                            Title = "Cairo Nights"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            ArtistId = 1,
+                            Genre = "Mahraganat",
+                            Isrc = "EGA0A2400002",
+                            ReleaseDate = new DateOnly(2024, 9, 1),
+                            Status = "Distributed",
+                            Title = "Wust El Balad"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ArtistId = 1,
+                            Genre = "Arabic Pop",
+                            Isrc = "EGA0A2500003",
+                            ReleaseDate = new DateOnly(2025, 6, 20),
+                            Status = "Submitted",
+                            Title = "Sahra"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ArtistId = 2,
+                            Genre = "Khaleeji",
+                            Isrc = "SAB1C2400001",
+                            ReleaseDate = new DateOnly(2024, 11, 10),
+                            Status = "Distributed",
+                            Title = "Desert Wind"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ArtistId = 2,
+                            Genre = "Khaleeji",
+                            Isrc = "SAB1C2500002",
+                            ReleaseDate = new DateOnly(2025, 8, 5),
+                            Status = "Submitted",
+                            Title = "Ya Hala"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ArtistId = 3,
+                            Genre = "Indie",
+                            Isrc = "LBD2E2500001",
+                            ReleaseDate = new DateOnly(2025, 2, 14),
+                            Status = "Distributed",
+                            Title = "Beirut Rain"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ArtistId = 3,
+                            Genre = "Hip-Hop",
+                            Isrc = "LBD2E2600002",
+                            ReleaseDate = new DateOnly(2026, 12, 12),
+                            Status = "Draft",
+                            Title = "Hamra Street"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ArtistId = 3,
+                            Genre = "Tarab",
+                            Isrc = "LBD2E2600003",
+                            ReleaseDate = new DateOnly(2026, 5, 1),
+                            Status = "Draft",
+                            Title = "Oud Sessions"
+                        });
                 });
 
             modelBuilder.Entity("TrackManagement.Domain.Entities.TrackDistribution", b =>
@@ -134,7 +256,113 @@ namespace TrackManagement.Infrastructure.Persistence.Migrations
                     b.HasIndex("TrackId", "DspId")
                         .IsUnique();
 
-                    b.ToTable("TrackDistributions");
+                    b.ToTable("TrackDistributions", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            DspId = 1,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            DspId = 2,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            DspId = 3,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 3, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            DspId = 1,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 8, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            DspId = 2,
+                            Status = "Rejected",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 8, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            DspId = 1,
+                            Status = "Pending",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 6, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            DspId = 2,
+                            Status = "Pending",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 6, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 3
+                        },
+                        new
+                        {
+                            Id = 8,
+                            DspId = 1,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 10, 25, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 4
+                        },
+                        new
+                        {
+                            Id = 9,
+                            DspId = 3,
+                            Status = "Pending",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2024, 10, 25, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 4
+                        },
+                        new
+                        {
+                            Id = 10,
+                            DspId = 1,
+                            Status = "Rejected",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 7, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 5
+                        },
+                        new
+                        {
+                            Id = 11,
+                            DspId = 3,
+                            Status = "Pending",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 7, 20, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 5
+                        },
+                        new
+                        {
+                            Id = 12,
+                            DspId = 1,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 6
+                        },
+                        new
+                        {
+                            Id = 13,
+                            DspId = 2,
+                            Status = "Live",
+                            SubmittedAt = new DateTimeOffset(new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            TrackId = 6
+                        });
                 });
 
             modelBuilder.Entity("TrackManagement.Domain.Entities.Track", b =>
