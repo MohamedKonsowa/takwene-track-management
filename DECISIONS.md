@@ -130,8 +130,6 @@ project rebuilt from scratch against that simpler plan. The result covers every 
   generated an update migration. Applying it failed with `UNIQUE constraint failed: TrackDistributions.TrackId,
   TrackDistributions.DspId`, because EF updates seeded rows one at a time and a halfway state broke the
   unique index. Nothing was deployed, so the seed migration was regenerated instead.
-- **A fake "dummy" password hash** (first version): to slow down timing attacks it hard-coded an invented
-  hash string in an invalid format, which would have thrown an exception instead of failing quietly.
 - **Code that didn't compile:** `await` inside a `catch ... when (...)` filter (not allowed in C#), and a
   missing package (`Microsoft.Extensions.Options.ConfigurationExtensions`) for binding settings.
 - **Seed data never reached the database** in an early test run, because the database had been created before
