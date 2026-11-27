@@ -9,12 +9,13 @@ namespace TrackManagement.Application.Services;
 
 public class ArtistService(IAppDbContext db, IValidator<CreateArtistRequest> validator) : IArtistService
 {
-    public async Task<List<ArtistResponse>> GetAllAsync(CancellationToken ct)
+    public async Task<List<ArtistSummaryResponse>> GetAllAsync(CancellationToken ct)
     {
+        // Public endpoint: never include e-mail addresses (personal data).
         return await db.Artists
             .AsNoTracking()
             .OrderBy(a => a.Name)
-            .Select(a => new ArtistResponse(a.Id, a.Name, a.Email, a.Country))
+            .Select(a => new ArtistSummaryResponse(a.Id, a.Name, a.Country))
             .ToListAsync(ct);
     }
 

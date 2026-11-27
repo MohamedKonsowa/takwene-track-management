@@ -10,7 +10,7 @@ namespace TrackManagement.Api.Controllers;
 public class ArtistsController(IArtistService artistService) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<List<ArtistResponse>>> GetAll(CancellationToken ct)
+    public async Task<ActionResult<List<ArtistSummaryResponse>>> GetAll(CancellationToken ct)
     {
         return Ok(await artistService.GetAllAsync(ct));
     }
