@@ -1,5 +1,10 @@
 # Track Management — Simple Implementation Plan
 
+> **Note:** this is the implementation plan written and reviewed **before** coding. The final project
+> differs in a few places: real trending Arabic artists in the seed data, Swagger opening on startup,
+> and three security fixes (login rate limiting, no e-mails in the public artist list, 409 instead of
+> 500 for simultaneous duplicates). See [README.md](README.md) and [DECISIONS.md](DECISIONS.md) for the final state.
+
 > Goal: meet **every requirement in the brief** with the **least code**, so every line is easy to explain in an interview.
 > Stack: **.NET 10**, EF Core + **SQLite**, JWT, Swagger, **Angular 21**.
 
