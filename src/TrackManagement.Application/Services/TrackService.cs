@@ -78,7 +78,16 @@ public class TrackService(
         };
 
         db.Tracks.Add(track);
-        await db.SaveChangesAsync(ct);
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            // Two requests at the same time can both pass the ISRC check above;
+            // the unique index on Isrc then rejects the second one.
+            throw new ConflictException($"A track with ISRC '{request.Isrc}' already exists.");
+        }
 
         return await GetByIdAsync(track.Id, ct);
     }
@@ -128,7 +137,16 @@ public class TrackService(
         if (track.Status == TrackStatus.Draft)
             track.Status = TrackStatus.Submitted;
 
-        await db.SaveChangesAsync(ct);
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            // Two requests at the same time can both pass the "already sent" check above;
+            // the unique (TrackId, DspId) index then rejects the second one.
+            throw new ConflictException($"Track {id} was already sent to one of these DSPs.");
+        }
 
         return await GetByIdAsync(id, ct);
     }

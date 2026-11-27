@@ -36,7 +36,16 @@ public class ArtistService(IAppDbContext db, IValidator<CreateArtistRequest> val
         };
 
         db.Artists.Add(artist);
-        await db.SaveChangesAsync(ct);
+        try
+        {
+            await db.SaveChangesAsync(ct);
+        }
+        catch (DbUpdateException)
+        {
+            // Two requests at the same time can both pass the check above;
+            // the unique index on Email then rejects the second one.
+            throw new ConflictException($"An artist with email '{email}' already exists.");
+        }
 
         return new ArtistResponse(artist.Id, artist.Name, artist.Email, artist.Country);
     }
